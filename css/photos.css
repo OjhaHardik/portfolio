@@ -1,0 +1,54 @@
+/* Photography page: sits on main.css, study.css and folio.css. Every photo is shown whole at its own shape.
+   Stories run as a rail of frames, all one height; single frames sit in a masonry under filter chips. */
+.ph-count { display: block; margin-top: 8px; color: var(--g400); }
+
+/* ---------- Stories ---------- */
+.ph-story + .ph-story { margin-top: var(--sec); }
+.ph-story-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.ph-story-head .gf-kick { margin-bottom: 14px; }
+.ph-story-head .gf-sub-t { margin-bottom: 12px; }
+.ph-story-sum { max-width: 58ch; }
+.ph-rail { padding-bottom: 4px; }
+.ph-frame { display: grid; gap: 10px; margin: 0; }
+/* one height for the whole rail, never wider than the screen; --r is the frame's own width / height */
+.ph-frame .ph-open {
+  display: block; height: min(clamp(240px, 64vh, 640px), calc((100vw - 2 * var(--gutter) - 16px) / var(--r)));
+  aspect-ratio: var(--r); overflow: hidden; background: var(--g900); cursor: zoom-in;
+}
+.ph-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.ph-frame .ph-open:hover img { transform: scale(1.02); }
+.ph-frame .ph-open:active img { transform: scale(.985); transition-duration: .1s; }
+.ph-frame figcaption { color: var(--g400); font-size: 11px; letter-spacing: .1em; }
+
+/* ---------- Single frames ---------- */
+.ph-filter { margin: 0 0 clamp(24px, 3vw, 40px); }
+.ph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ph-grid { columns: 3 280px; column-gap: clamp(12px, 1.6vw, 20px); }
+.ph-item {
+  display: block; width: 100%; margin: 0 0 clamp(12px, 1.6vw, 20px); break-inside: avoid;
+  position: relative; overflow: hidden; background: var(--g900); cursor: zoom-in;
+}
+.ph-item[hidden] { display: none; }
+.ph-item img { width: 100%; height: auto; transition: transform .9s var(--ease); }
+.ph-item:hover img { transform: scale(1.03); }
+.ph-item:focus-visible { outline-offset: 4px; }
+.ph-item:active img { transform: scale(.985); transition-duration: .1s; }
+.ph-item:not(.is-in) { opacity: 0; }
+.ph-item.is-in { animation: rise .9s var(--ease) both; }
+
+/* ---------- Viewer additions: where you are in the set, and room for a swipe ---------- */
+.viewer-count { position: absolute; top: 24px; left: clamp(16px, 2vw, 24px); color: var(--g300); font-size: 12px; letter-spacing: .1em; }
+#vFig { touch-action: pan-y pinch-zoom; }
+
+@media (max-width: 767px) {
+  .ph-story-head { flex-direction: column; align-items: flex-start; }
+  .ph-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .ph-filter::-webkit-scrollbar { display: none; }
+  .ph-grid { columns: 2; column-gap: 10px; }
+  .ph-item { margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-item:not(.is-in) { opacity: 1; }
+  .ph-item.is-in { animation: none; }
+}

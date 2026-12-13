@@ -1,0 +1,38 @@
+/* UI work page: one row per case study, picture and words side by side, alternating sides.
+   Sits on main.css, study.css and folio.css. Pictures keep their own colour; no text sits on them. */
+
+.ui-list { display: grid; gap: clamp(64px, 8vw, 128px); }
+.ui-case { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.ui-case:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.ui-case:nth-child(even) .ui-media { order: 2; }
+.ui-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--g900); }
+.ui-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.ui-case--link:hover .ui-media img { transform: scale(1.03); }
+.ui-body { display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.ui-n { display: flex; gap: 14px; color: var(--g400); text-transform: uppercase; letter-spacing: .14em; }
+.ui-n span { color: var(--neon); }
+.ui-name { font-family: var(--f-display); font-weight: 650; color: var(--white); font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+.ui-sum { max-width: 42ch; font-size: clamp(16px, 1.25vw, 18px); }
+.ui-meta { display: grid; gap: 8px; width: 100%; max-width: 420px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--g800); }
+.ui-meta div { display: flex; justify-content: space-between; gap: 16px; }
+.ui-meta dt { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--g500); }
+.ui-meta dd { color: var(--white); font-size: 15px; text-align: right; }
+.ui-cta { margin-top: 8px; font-weight: 600; min-height: 44px; }
+/* the link covers the whole row, so the picture opens the case study too */
+.ui-cta::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.ui-case--link:hover .ui-cta { background-size: 100% 1px; color: var(--neon); }
+.ui-case--link:active .ui-media img { transform: scale(.985); transition-duration: .1s; }
+.ui-soon { color: var(--g400); }
+
+.ui-layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--g800); box-shadow: 0 0 0 1px var(--g800); }
+.ui-layers li { display: grid; align-content: start; gap: 10px; padding: clamp(18px, 2vw, 28px); background: var(--black); }
+.ui-layers .mono { color: var(--neon); }
+.ui-layers b { color: var(--white); font-weight: 600; font-size: 18px; letter-spacing: -.015em; }
+.ui-layers p { font-size: 15px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .ui-case, .ui-case:nth-child(even) { grid-template-columns: 1fr; }
+  .ui-case:nth-child(even) .ui-media { order: 0; }
+  .ui-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-layers li:last-child { grid-column: 1 / -1; }
+}

@@ -59,7 +59,7 @@
 .demo-sizes input:checked + span { background: var(--a-maroon); color: var(--a-cream); }
 .demo-sizes input:focus-visible + span, .demo-select:focus-visible, .demo-add:focus-visible, .demo-line button:focus-visible { outline: 2px solid var(--a-maroon); outline-offset: 2px; }
 .demo-select {
-  width: 100%; height: 48px; padding: 0 44px 0 20px; border: 1px solid var(--a-sand); border-radius: 999px; background-color: #fff; color: var(--a-ink);
+  width: 100%; height: 48px; padding: 0 44px 0 20px; border: 1px solid var(--a-sand); border-radius: 999px; background-color: var(--a-cream); color: var(--a-ink);
   font: inherit; appearance: none; -webkit-appearance: none; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23231f20' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 20px center;
@@ -82,7 +82,7 @@
 .a-size { width: 52px; height: 44px; display: grid; place-items: center; border: 2px solid var(--a-maroon); color: var(--a-maroon); font-weight: 600; font-size: 14px; letter-spacing: .08em; }
 .a-size.is-on { background: var(--a-maroon); color: var(--a-cream); }
 .a-sizes { display: flex; gap: 8px; }
-.a-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; height: 46px; padding: 0 18px; border: 1px solid var(--a-sand); border-radius: 999px; background: #fff; font-size: 14px; color: var(--a-stone); min-width: 230px; }
+.a-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; height: 46px; padding: 0 18px; border: 1px solid var(--a-sand); border-radius: 999px; background: var(--a-cream); font-size: 14px; color: var(--a-stone); min-width: 230px; }
 .a-select .ic { transform: rotate(90deg); font-size: 12px; }
 .a-qty { display: inline-flex; align-items: center; gap: 14px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--a-maroon); color: var(--a-cream); font-weight: 600; }
 .a-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }

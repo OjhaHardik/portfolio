@@ -1,0 +1,61 @@
+/* =========================================================
+   Folio pages (graphics, UI work, video): the page head, section heads and the sign-off they share.
+   Sits on main.css and study.css. A folio page reads like a scene of the home page carried on:
+   back link, mono kicker, one big title, a short line, then chips that jump to its sections.
+   ========================================================= */
+
+.gf { --sec: clamp(88px, 10vw, 152px); }
+.gf [id] { scroll-margin-top: calc(var(--topbar) + 16px); }
+.gf p { text-wrap: pretty; }
+
+/* ---------- Top: the same head as the photos page ---------- */
+.gf-top { padding-top: calc(var(--topbar) + clamp(32px, 5vw, 80px)); }
+.gf-back { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.gf-top-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 48px;
+  margin: clamp(24px, 3vw, 48px) 0 clamp(28px, 3vw, 40px);
+}
+.gf-kick { display: flex; gap: 18px; text-transform: uppercase; letter-spacing: .14em; color: var(--g300); }
+.gf-kick span:first-child { color: var(--neon); }
+.gf-title {
+  margin-top: 14px; font-family: var(--f-display); font-weight: 650; color: var(--white);
+  font-size: clamp(3.4rem, 11vw, 10rem); line-height: .96; letter-spacing: -.05em;
+}
+.gf-top-sub { max-width: 32ch; padding-bottom: .9em; font-size: clamp(16px, 1.3vw, 19px); }
+.gf-toc { margin: 0; padding-bottom: clamp(8px, 1vw, 16px); }
+
+/* ---------- Sections ---------- */
+.gf-sec { padding-block: var(--sec) 0; }
+.gf-sec > .wrap::before { content: ''; display: block; height: 1px; margin-bottom: clamp(40px, 5vw, 72px); background: var(--g800); }
+.gf-head { margin-bottom: clamp(40px, 5vw, 72px); }
+.gf-head .h2 { margin-top: 16px; }
+.gf-sub-t {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: clamp(20px, 2.4vw, 32px);
+  font-family: var(--f-display); font-weight: 650; color: var(--white);
+  font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.15; letter-spacing: -.025em;
+}
+.gf-sub-t span { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--g400); }
+.gf-sub + .gf-sub { margin-top: var(--sec); }
+
+/* ---------- Contact: the home page's sign-off, smaller ---------- */
+.gf-contact { min-height: 0; padding-block: clamp(120px, 14vw, 200px) clamp(96px, 10vw, 140px); }
+.gf-contact .contact-title { font-size: clamp(2.8rem, 7.4vw, 6.8rem); }
+.gf-home { margin-top: clamp(40px, 5vw, 64px); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* ---------- Coming soon: an empty slot that says what will fill it ---------- */
+.soon {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center;
+  aspect-ratio: var(--ar, 4 / 5); background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 255 255 / .025) 14px 15px), var(--g900);
+  box-shadow: inset 0 0 0 1px var(--g700); color: var(--g400);
+}
+.soon .ic { font-size: 28px; color: var(--g500); }
+.soon b { color: var(--g300); font-weight: 550; font-size: 15px; letter-spacing: -.01em; }
+.soon small { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+
+@media (max-width: 767px) {
+  .gf-top-head { grid-template-columns: 1fr; }
+  .gf-top-sub { padding-bottom: 0; }
+  .gf-toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .gf-toc::-webkit-scrollbar { display: none; }
+  .gf-toc .chip { flex: none; }
+}

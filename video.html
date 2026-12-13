@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Video Editing - Hardik Ojha</title>
+<meta name="description" content="Video editing by Hardik Ojha: featured edits, a short film and everyday reels for restaurants, real estate, healthcare, beauty, education and creatives.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0b%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2710%27 rx=%272%27 fill=%27%232a2a2f%27/%3E%3Crect x=%2715%27 y=%275%27 width=%272.5%27 height=%2722%27 fill=%27%23b4ff39%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/video.css">
+</head>
+<body class="no-dock vid-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">Hardik Ojha</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="ui.html">Work</a>
+    <a href="video.html" class="is-active" aria-current="page">Video</a>
+    <a href="graphics.html">Graphics</a>
+    <a href="photos.html">Photos</a>
+    <a href="index.html#credits">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Every edit in data.js: FEATURED_EDITS first (empty slots say "coming soon"), then the short film, then the everyday reels by industry. -->
+<main id="main" class="study gf vid">
+
+  <header class="gf-top wrap">
+    <a class="link-arrow gf-back" href="index.html#edit"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    <div class="gf-top-head">
+      <div>
+        <p class="gf-kick mono"><span>Scene 02</span><span>Editing</span></p>
+        <h1 class="gf-title">The Edit</h1>
+      </div>
+      <p class="gf-top-sub">Featured edits, a short film, and the everyday reels behind them. <span class="mono vid-count" id="vidCount"></span></p>
+    </div>
+    <nav class="chips gf-toc" aria-label="Sections">
+      <a class="chip" href="#featured">Featured</a>
+      <a class="chip" href="#short-film">Short film</a>
+      <a class="chip" href="#reels">Everyday reels</a>
+    </nav>
+  </header>
+
+  <section class="gf-sec" id="featured" aria-labelledby="featured-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>01</span><span>Featured</span></p>
+        <h2 class="h2" id="featured-t">Featured edits.</h2>
+        <p class="lede">My strongest recent cuts. New ones land here first.</p>
+      </div>
+      <div class="vid-featured" id="vidFeatured"></div>
+    </div>
+  </section>
+
+  <section class="gf-sec" id="short-film" aria-labelledby="film-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>02</span><span>Short film</span></p>
+        <h2 class="h2" id="film-t">Short film.</h2>
+      </div>
+      <div class="vid-films" id="vidFilms"></div>
+    </div>
+  </section>
+
+  <section class="gf-sec" id="reels" aria-labelledby="reels-t">
+    <div class="wrap">
+      <div class="gf-head vid-reels-head" data-reveal>
+        <p class="gf-kick mono"><span>03</span><span>Everyday reels</span></p>
+        <h2 class="h2" id="reels-t">Everyday reels.</h2>
+        <p class="lede">Quick social edits for local businesses: restaurants, clinics, salons, schools and homes. Simple on purpose: a hook, the product, a reason to visit. This is the day-to-day work; the featured edits above are where I take my time.</p>
+      </div>
+      <nav class="chips vid-cats" id="vidCats" aria-label="Industries"></nav>
+      <div class="vid-groups" id="vidGroups"></div>
+    </div>
+  </section>
+
+  <section class="contact gf-contact" aria-labelledby="contact-t">
+    <div class="contact-inner wrap" data-reveal>
+      <h2 class="contact-title" id="contact-t">Let's work together.</h2>
+      <div class="contact-mail">
+        <a class="mail-link" href="index.html#contact">Start a project</a>
+      </div>
+      <a class="link-arrow gf-home" href="index.html"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="footer wrap">
+  <span>&copy; <span id="year"></span> Hardik Ojha</span>
+  <a href="#main" class="link-arrow">Back to top <span class="ic" data-icon="arrow-up"></span></a>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="data.js"></script>
+<script src="js/video.js"></script>
+<script src="js/study.js"></script>
+</body>
+</html>

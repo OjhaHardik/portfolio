@@ -48,69 +48,36 @@
     history.replaceState(null, '', hash);
   });
 
-  /* ---------- Hero: program monitor ---------- */
-  const heroVideo = $('#heroVideo');
-  const heroReel = $('#heroReel');
-  const reelFrames = $$('.reel-frame', heroReel);
-  const reelSegs = $$('.seg', heroReel);
-  const cues = $$('.hero-title .cue');
-  const pauseBtn = $('#heroReelPause');
-  const firstFrame = $('.reel-frame img').decode().catch(() => {});
-  let reelNow = 0;
-
-  if (!reduce) {
-    heroVideo.preload = 'auto';
-    heroVideo.src = 'Assets/site/hero-tall.mp4';
-  }
-
-  function syncHeroVideo() {
-    const live = reelFrames[reelNow].contains(heroVideo) && !heroReel.classList.contains('is-paused') && !heroReel.classList.contains('is-off');
-    if (live && heroVideo.src) heroVideo.play().catch(() => {});
-    else heroVideo.pause();
-  }
-
-  function showFrame(n) {
-    if (n === reelNow) return;
-    reelNow = n;
-    reelFrames.forEach((f, i) => f.classList.toggle('is-on', i === n));
-    cues.forEach((c, i) => c.classList.toggle('is-on', i === n));
-    reelSegs.forEach((s, i) => {
-      s.classList.toggle('is-on', i === n);
-      s.classList.toggle('is-done', i < n);
-      if (i === n) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+  /* ---------- Hero: a title sequence ----------
+     Six title cards share one frame. Scroll picks the card (the hero pin in initScenes); every part of a card
+     carries data-c, so one pass sets which is live (is-on) and which are done (is-past). CSS does the motion. */
+  const hero = $('.hero');
+  const heroParts = $$('[data-c]', hero);
+  const CARDS = $$('.ht--top .ln', hero).length;
+  let cardNow = -1;
+  function setCard(n) {
+    if (n === cardNow) return;
+    cardNow = n;
+    heroParts.forEach((el) => {
+      const c = Number(el.dataset.c);
+      el.classList.toggle('is-on', c === n);
+      el.classList.toggle('is-past', c < n);
     });
-    syncHeroVideo();
+    hero.dataset.card = n;
   }
-
-  // CSS runs the clock (see .seg.is-on in main.css), so hover, focus and pause all hold it for free
-  heroReel.addEventListener('animationend', (e) => {
-    if (!reduce && e.animationName === 'seg-fill') showFrame((reelNow + 1) % reelFrames.length);
-  });
-  reelSegs.forEach((s, i) => s.addEventListener('click', () => showFrame(i)));
-  cues.forEach((c, i) => {
-    c.addEventListener('pointerenter', () => showFrame(i));
-    c.addEventListener('focus', () => showFrame(i));
-  });
-  pauseBtn.addEventListener('click', () => {
-    const paused = heroReel.classList.toggle('is-paused');
-    pauseBtn.setAttribute('aria-label', paused ? 'Play the reel' : 'Pause the reel');
-    syncHeroVideo();
-  });
-  new IntersectionObserver(([entry]) => {
-    heroReel.classList.toggle('is-off', !entry.isIntersecting);
-    syncHeroVideo();
-  }).observe(heroReel);
+  // a fake but honest clock: four seconds a card, 24 frames a second
+  function setHeroProgress(p) {
+    hero.style.setProperty('--hp', p.toFixed(4));
+    const f = Math.round(p * CARDS * 4 * 24);
+    $('#heroTc').textContent = ['00', '00', pad2(Math.floor(f / 24)), pad2(f % 24)].join(':');
+  }
 
   function heroIn() {
-    if (reduce) return;
+    if (reduce) { setCard(0); return; }
     gsap.timeline()
-      .fromTo('.hero-title', { filter: 'blur(16px)', opacity: 0, y: 30 }, { filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0.1)
-      .fromTo('.hero-foot', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0.45)
-      .fromTo('.hero-reel', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
-      .fromTo('.hero-reel-frame', { clipPath: 'inset(10% 10% 10% 10%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out' }, 0)
-      .from('.vf-corner', { opacity: 0, scale: 1.6, duration: 1, stagger: 0.05, ease: 'expo.out' }, 0.1)
-      .fromTo('.vf-focus', { opacity: 1, scale: 1.8 }, { scale: 1, duration: 1, ease: 'expo.out' }, 0.2)
-      .to('.vf-focus', { opacity: 0, duration: 0.4 }, 1.3);
+      .fromTo('.hero-shot', { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' }, 0.05)
+      .fromTo('.hero-meta, .hero-bar', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.8)
+      .call(() => { if (cardNow < 0) setCard(0); }, null, 0.55);
   }
 
   /* ---------- Intro ---------- */
@@ -150,8 +117,10 @@
     }
   }
 
+  // the home page shows the first three; ui.html shows them all
   function renderCases() {
-    $('#cases').innerHTML = UI_PROJECTS.map((p) => (
+    $('#caseCount').textContent = UI_PROJECTS.length;
+    $('#cases').innerHTML = UI_PROJECTS.slice(0, 3).map((p) => (
       // the picture sits above the text, so it keeps its own colour; with a case study, the whole card is the link
       '<article class="case case--' + esc(p.tone) + (p.caseStudy ? ' case--link' : '') + '">' +
         '<div class="case-media">' +
@@ -178,7 +147,7 @@
 
   function renderTimeline() {
     let html = '';
-    PORTFOLIO_DATA.forEach((cat) => {
+    PORTFOLIO_DATA.filter((cat) => cat.timeline !== false).forEach((cat) => {
       const picks = cat.items.slice().sort((a, b) => a.number - b.number).slice(0, 2);
       html += '<div class="tl-group" data-cat="' + esc(cat.slug) + '"><div class="tl-v2">' + esc(cat.name) + '</div><div class="tl-v1">';
       picks.forEach((item) => {
@@ -216,19 +185,27 @@
     }
   }
 
+  const monitor = $('#monitor');
+  const pad2 = (n) => String(n).padStart(2, '0');
   function setClip(i) {
     if (i === activeClip || !clips[i]) return;
     const prev = clips[activeClip];
     if (prev) { prev.el.classList.remove('is-active'); prev.group.classList.remove('is-active'); }
     activeClip = i;
     const { item, cat, el, group } = clips[i];
+    const wide = item.ratio === 'horizontal';
     el.classList.add('is-active');
     group.classList.add('is-active');
     const img = $('#monitorImg');
     img.src = item.thumbnail;
     img.alt = item.title;
-    $('#monitorBg').style.backgroundImage = 'url("' + encodeURI(item.thumbnail) + '")';
+    monitor.classList.toggle('is-wide', wide);
+    monitor.style.setProperty('--prog', ((i + 1) / clips.length * 100).toFixed(1) + '%');
+    $('#monFmt').textContent = wide ? '16:9' : '9:16';
+    $('#monTc').textContent = '00:00:' + pad2(i * 4 % 60) + ':' + pad2(i * 7 % 24);
+    $('#clipNo').textContent = pad2(i + 1) + ' / ' + pad2(clips.length);
     $('#clipCat').textContent = cat.name;
+    $('#clipFmt').textContent = wide ? 'Landscape film, 16:9' : 'Reel, 9:16';
     $('#clipTitle').textContent = item.title;
     $('#clipLink').href = item.link;
   }
@@ -241,33 +218,63 @@
     return -1;
   }
 
-  /* ---------- Rolling: showreel ---------- */
-  const reel = $('#reel');
-  const reelVideo = $('#reelVideo');
-  reelVideo.poster = SITE.reel.poster;
+  /* ---------- Designing: a logo built in a design app ----------
+     The emblem's anchor points are read from its own path data, so the vector stage shows the real nodes. */
+  const app = $('#artApp');
+  const artItems = $$('#artStages li');
+  let artNow = -1;
 
-  function playReel() {
-    if (!reelVideo.src) reelVideo.src = SITE.reel.src;
-    reel.classList.add('is-playing');
-    reelVideo.controls = true;
-    reelVideo.play().catch(() => {});
+  function anchorsOf(d) {
+    const tok = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) || [];
+    const take = { M: 2, L: 2, T: 2, C: 6, S: 4, Q: 4, A: 7, H: 1, V: 1, Z: 0 };
+    const pts = [];
+    let x = 0, y = 0, sx = 0, sy = 0, cmd = 'M', i = 0;
+    while (i < tok.length) {
+      if (/[a-zA-Z]/.test(tok[i])) cmd = tok[i++];
+      const up = cmd.toUpperCase();
+      const rel = cmd !== up;
+      if (up === 'Z') { x = sx; y = sy; continue; }
+      const a = tok.slice(i, i + take[up]).map(Number);
+      i += take[up];
+      if (up === 'H') x = rel ? x + a[0] : a[0];
+      else if (up === 'V') y = rel ? y + a[0] : a[0];
+      else { x = rel ? x + a[a.length - 2] : a[a.length - 2]; y = rel ? y + a[a.length - 1] : a[a.length - 1]; }
+      if (up === 'M') { sx = x; sy = y; if (!rel) cmd = 'L'; else cmd = 'l'; }
+      pts.push([x, y]);
+    }
+    return pts;
   }
-  $('#reelPlay').addEventListener('click', playReel);
-  reelVideo.addEventListener('play', () => window.Soundtrack.duck(true));
-  reelVideo.addEventListener('pause', () => window.Soundtrack.duck(false));
-  reelVideo.addEventListener('ended', () => {
-    reel.classList.remove('is-playing');
-    reelVideo.controls = false;
-  });
 
-  /* ---------- Darkroom ---------- */
-  const pickPath = '<svg class="pick" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M52 5 C82 4 97 24 95 52 C93 81 72 96 46 95 C19 94 4 74 5 47 C6 23 26 7 58 9"/></svg>';
+  function initArt() {
+    const ems = $$('#artMark .em');
+    const pts = ems.flatMap((p) => anchorsOf(p.getAttribute('d')));
+    $('#artAnchors').innerHTML = pts.map(([x, y]) => '<rect x="' + (x - 7).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" width="14" height="14"/>').join('');
+    $('#artNodes').textContent = pts.length + ' anchor points';
+    ems.forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+  }
+
+  function setArt(n) {
+    if (n === artNow) return;
+    artNow = n;
+    for (let k = 0; k < 4; k++) app.classList.toggle('s' + k, k === n);
+    artItems.forEach((li, i) => {
+      li.classList.toggle('is-active', i === n);
+      li.classList.toggle('is-done', i < n);
+    });
+  }
+
+  /* ---------- Darkroom ----------
+     Frames develop from negative as they come on screen. Three are circled as picks; every few seconds one
+     circle is wiped off and drawn on another frame, the way an editor keeps re-picking a contact sheet. */
+  const pickPath = '<svg class="pick" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M52 5 C82 4 97 24 95 52 C93 81 72 96 46 95 C19 94 4 74 5 47 C6 23 26 7 58 9"/></svg>';
+
+  const HOME_PHOTOS = 10; // the rest live on photos.html
 
   function renderSheet() {
-    $('#sheet').innerHTML = PHOTOS.map((p) => (
-      '<figure class="frame frame--' + esc(p.shape || 'normal') + '">' +
-        '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy">' +
-        (p.pick ? pickPath : '') +
+    $('#photoCount').textContent = PHOTOS.length + ' photographs, ' + STORIES.length + (STORIES.length === 1 ? ' story' : ' stories');
+    $('#sheet').innerHTML = PHOTOS.slice(0, HOME_PHOTOS).map((p) => (
+      '<figure class="frame frame--' + esc(p.shape || 'normal') + (p.pick ? ' is-picked' : '') + '">' +
+        '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy">' + pickPath +
       '</figure>'
     )).join('');
 
@@ -281,6 +288,19 @@
       });
     }, { threshold: 0.35 });
     frames.forEach((f) => io.observe(f));
+
+    if (!reduce) {
+      let onScreen = false;
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe($('#sheet'));
+      setInterval(() => {
+        if (!onScreen || document.hidden) return;
+        const picked = frames.filter((f) => f.classList.contains('is-picked'));
+        const free = frames.filter((f) => !f.classList.contains('is-picked') && f.classList.contains('is-developed'));
+        if (!picked.length || !free.length) return;
+        picked[Math.floor(Math.random() * picked.length)].classList.remove('is-picked');
+        free[Math.floor(Math.random() * free.length)].classList.add('is-picked');
+      }, 3200);
+    }
 
     if (!finePointer || reduce) return;
     const loupe = $('#loupe');
@@ -307,269 +327,36 @@
     $('#sheet').addEventListener('pointerleave', () => loupe.classList.remove('is-on'));
   }
 
-  /* ---------- Every cut: one category at a time ---------- */
-  const total = PORTFOLIO_DATA.reduce((n, c) => n + c.items.length, 0);
-  const rail = $('#workRail');
-  const railPrev = $('#railPrev');
-  const railNext = $('#railNext');
+  /* ---------- Graphics: a wall of finished pieces ----------
+     Pieces hang in rows. Inside a row each one grows in proportion to its aspect ratio, so the row shares
+     one height and fills the width exactly: every piece is shown whole, nothing is cropped. Wide screens
+     hang four to a row; phones hang two. A short last row keeps the
+     height of a full one instead of blowing up to fill the width. */
+  // REPLACE: the pieces in the home strip, by title, in order. Empty shows every piece in graphics-data.js.
+  const HOME_STRIP = [];
 
-  function renderWork() {
-    $('#workLede').textContent = total + ' reels and films across healthcare, food, beauty, education, real estate, short film and creative work.';
-    $('#chips').innerHTML = PORTFOLIO_DATA.map((c) => (
-      '<button type="button" class="chip" role="tab" id="tab-' + esc(c.slug) + '" data-filter="' + esc(c.slug) + '" aria-controls="workRail" aria-selected="false" tabindex="-1">' +
-        esc(c.name) + ' <small>' + c.items.length + '</small></button>'
-    )).join('');
-
-    $('#chips').addEventListener('click', (e) => {
-      const b = e.target.closest('.chip');
-      if (b) setFilter(b.dataset.filter);
-    });
-    // arrow keys move along the tabs, as screen reader users expect from a tab list
-    $('#chips').addEventListener('keydown', (e) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      const tabs = $$('#chips .chip');
-      const i = tabs.indexOf(document.activeElement);
-      if (!step || i < 0) return;
-      e.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      setFilter(next.dataset.filter);
-    });
-
-    railPrev.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: 'smooth' }));
-    railNext.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: 'smooth' }));
-    rail.addEventListener('scroll', syncRailButtons, { passive: true });
-    window.addEventListener('resize', syncRailButtons);
-
-    // the cards rise in the first time the rail comes on screen
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      rail.classList.add('is-in');
-      io.disconnect();
-    }, { rootMargin: '0px 0px -10% 0px' });
-    io.observe(rail);
-    setFilter(PORTFOLIO_DATA[0].slug, true);
-  }
-
-  function syncRailButtons() {
-    railPrev.disabled = rail.scrollLeft < 4;
-    railNext.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
-  }
-
-  function setFilter(slug, silent) {
-    const cat = PORTFOLIO_DATA.find((c) => c.slug === slug);
-    $$('#chips .chip').forEach((b) => {
-      const on = b.dataset.filter === slug;
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
-    rail.setAttribute('aria-labelledby', 'tab-' + slug);
-    const before = rail.offsetHeight;
-    rail.innerHTML = cat.items.slice().sort((a, b) => a.number - b.number).map((item, n) => (
-      '<a class="vcard ' + esc(item.ratio) + '" href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer" style="animation-delay:' + Math.min(n * 45, 360) + 'ms">' +
-        '<div class="vcard-thumb">' +
-          '<img src="' + esc(item.thumbnail) + '" alt="" loading="lazy">' +
-          '<span class="vcard-play glass"><span class="ic" data-icon="play-fill"></span></span>' +
-        '</div>' +
-        '<p class="vcard-title">' + esc(item.title) + '</p>' +
+  function renderStrip() {
+    const strip = $('#gfxStrip');
+    const all = GRAPHICS_DATA.flatMap((cat) => cat.items.map((item) => ({ item, cat })));
+    const pieces = HOME_STRIP.length ? HOME_STRIP.map((t) => all.find((p) => p.item.title === t)).filter(Boolean) : all;
+    // the set runs twice so the loop has no seam; the copy is hidden from screen readers and the tab order
+    const set = (copy) => pieces.map((p) => (
+      '<a class="sp" href="graphics.html#' + esc(p.cat.slug) + '" style="--r:' + (p.item.width / p.item.height).toFixed(4) + '"' +
+        (copy ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="' + esc(p.item.title + ', ' + p.cat.name) + '"') + '>' +
+        '<img src="' + esc(encodeURI(p.item.image)) + '" alt="" width="' + p.item.width + '" height="' + p.item.height + '" loading="lazy">' +
       '</a>'
     )).join('');
-    hydrateIcons(rail);
-    rail.scrollLeft = 0;
-    syncRailButtons();
-    if (silent) return;
-    // replay the rise for the new set
-    if (rail.classList.contains('is-in')) {
-      rail.classList.remove('is-in');
-      void rail.offsetWidth;
-      rail.classList.add('is-in');
-    }
-    if (rail.offsetHeight !== before) ScrollTrigger.refresh();
-  }
+    $('#gfxTrack').innerHTML = set(false) + set(true);
+    $('#gfxTrack').style.setProperty('--dur', pieces.length * 6 + 's');
 
-  function categoryFromHash() {
-    const slug = location.hash.slice(1);
-    return PORTFOLIO_DATA.some((c) => c.slug === slug) ? slug : null;
-  }
-
-  /* ---------- Graphics: a spotlight flow ----------
-     One piece in the centre, its neighbours turned away. A single critically damped spring drives the
-     position, so every move (buttons, keys, chips, a flick) starts from wherever it is and can be
-     interrupted. Dragging tracks the pointer 1:1; on release the flick's velocity carries into the spring. */
-  function renderGraphics() {
-    const flow = $('#gfxFlow');
-    const track = $('#gfxTrack');
-    const pieces = GRAPHICS_DATA.flatMap((cat) => cat.items.map((item) => ({ item, cat })));
-    const firstOf = {};
-    pieces.forEach(({ cat }, i) => { if (!(cat.slug in firstOf)) firstOf[cat.slug] = i; });
-
-    track.innerHTML = pieces.map(({ item, cat }, i) => (
-      '<figure class="flow-item" data-i="' + i + '" style="--ar:' + item.width + ' / ' + item.height + '">' +
-        '<a href="graphics.html#' + esc(cat.slug) + '" tabindex="-1" draggable="false">' +
-          '<img src="' + esc(item.image) + '" alt="' + esc(item.title + ', ' + cat.name) + '" width="' + item.width + '" height="' + item.height + '" loading="lazy" draggable="false">' +
-        '</a>' +
-      '</figure>'
-    )).join('');
-    $('#gfxChips').innerHTML = GRAPHICS_DATA.map((cat) => (
-      '<button type="button" class="chip" data-cat="' + esc(cat.slug) + '" aria-pressed="false">' + esc(cat.name) + ' <small>' + cat.items.length + '</small></button>'
-    )).join('');
-
-    const items = $$('.flow-item', track);
-    const links = items.map((el) => $('a', el));
-    const chips = $$('#gfxChips .chip');
-    const glows = $$('.flow-glow i', flow);
-    const n = items.length;
-    const loop = n >= 5; // with fewer pieces the ring would show the same ones on both sides
-    const wrap = (i) => ((i % n) + n) % n;
-    let now = -1;
-    let pos = 0;
-    let target = 0;
-    let vel = 0;
-    let raf = 0;
-    let lastT = 0;
-    let glowK = 0;
-
-    function layout(p) {
-      items.forEach((el, i) => {
-        let d = i - p;
-        if (loop) { d = wrap(d); if (d > n / 2) d -= n; } // the nearest way round the ring
-        const a = Math.abs(d);
-        const s = Math.sign(d);
-        el.style.setProperty('--x', (s * (Math.min(a, 1) * 0.7 + Math.max(a - 1, 0) * 0.42)).toFixed(4));
-        el.style.setProperty('--ry', (s * Math.min(a, 1) * -34).toFixed(2) + 'deg');
-        el.style.setProperty('--s', (1 - Math.min(a, 2) * 0.12).toFixed(4));
-        el.style.setProperty('--b', (1 - Math.min(a, 1.5) * 0.14).toFixed(3));
-        el.style.opacity = Math.max(0, Math.min(1, 2.9 - a)).toFixed(3);
-        el.style.visibility = a > 2.9 ? 'hidden' : '';
-        el.style.zIndex = String(100 - Math.round(a * 10));
-      });
-    }
-
-    // the piece nearest the centre owns the caption, the chips and the glow
-    function setCurrent(k) {
-      if (k === now) return;
-      now = k;
-      const { item, cat } = pieces[k];
-      items.forEach((el, j) => el.classList.toggle('is-center', j === k));
-      links.forEach((a, j) => { a.tabIndex = j === k ? 0 : -1; });
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat.slug)));
-      $('#gfxTitle').textContent = item.title;
-      $('#gfxCat').textContent = cat.name;
-      if (!loop) { $('#gfxPrev').disabled = k === 0; $('#gfxNext').disabled = k === n - 1; }
-      glowK = 1 - glowK;
-      glows[glowK].style.backgroundImage = 'url("' + encodeURI(item.image) + '")';
-      glows[glowK].classList.add('is-on');
-      glows[1 - glowK].classList.remove('is-on');
-    }
-
-    function tick(ts) {
-      const dt = Math.min(0.032, (ts - lastT) / 1000);
-      lastT = ts;
-      const w = (2 * Math.PI) / 0.55; // response 0.55s, damping 1
-      vel += (w * w * (target - pos) - 2 * w * vel) * dt;
-      pos += vel * dt;
-      if (Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.002) { pos = target; vel = 0; raf = 0; }
-      else raf = requestAnimationFrame(tick);
-      layout(pos);
-    }
-    function stop() { cancelAnimationFrame(raf); raf = 0; vel = 0; }
-
-    // i may run past either end when looping; v hands over a flick's velocity, in pieces per second
-    function go(i, v) {
-      target = loop ? i : Math.max(0, Math.min(n - 1, i));
-      setCurrent(wrap(target));
-      if (typeof v === 'number') vel = v;
-      if (reduce) { stop(); pos = target; layout(pos); return; }
-      if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); }
-    }
-    // the target for piece k on the lap nearest the current position
-    const lap = (k) => {
-      if (!loop) return k;
-      const base = Math.round(pos);
-      let d = wrap(k - base);
-      if (d > n / 2) d -= n;
-      return base + d;
-    };
-
-    const stepPx = () => flow.clientHeight * 0.75 * 0.7; // distance between the centre and the next piece
-    const rubber = (over) => (over * 0.55) / (1 + over * 0.55); // past either end it resists more the further you pull
-    const soft = (p) => (loop ? p : p < 0 ? -rubber(-p) : p > n - 1 ? n - 1 + rubber(p - n + 1) : p);
-    const follow = (p) => { pos = soft(p); target = pos; layout(pos); setCurrent(wrap(Math.round(pos))); };
-
-    let drag = null;
-    let suppressClick = false;
-    flow.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      drag = { id: e.pointerId, x0: e.clientX, p0: pos, moved: false, hist: [[e.clientX, e.timeStamp]] };
+    const btn = $('#stripPause');
+    btn.addEventListener('click', () => {
+      const paused = strip.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.querySelector('.strip-pause-t').textContent = paused ? 'Play' : 'Pause';
     });
-    flow.addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x0;
-      if (!drag.moved) {
-        if (Math.abs(dx) < 8) return;
-        drag.moved = true;
-        drag.p0 = pos; // grab it wherever it is, even mid-move
-        drag.x0 = e.clientX;
-        stop();
-        flow.setPointerCapture(e.pointerId);
-        flow.classList.add('is-dragging');
-      }
-      follow(drag.p0 - (e.clientX - drag.x0) / stepPx());
-      drag.hist.push([e.clientX, e.timeStamp]);
-      if (drag.hist.length > 5) drag.hist.shift();
-    });
-    const release = (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      if (drag.moved) {
-        const [x1, t1] = drag.hist[0];
-        const [x2, t2] = drag.hist[drag.hist.length - 1];
-        const v = -((x2 - x1) / Math.max(1, t2 - t1)) * 1000 / stepPx(); // pieces per second
-        const travel = (v / 1000) * 0.995 / (1 - 0.995); // Apple's momentum projection (deceleration rate .995), in pieces
-        flow.classList.remove('is-dragging');
-        go(Math.round(pos + travel), v);
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; }, 0);
-      }
-      drag = null;
-    };
-    flow.addEventListener('pointerup', release);
-    flow.addEventListener('pointercancel', release);
-
-    // a click on a side piece brings it to the centre; only the centre piece opens the gallery
-    flow.addEventListener('click', (e) => {
-      const el = e.target.closest('.flow-item');
-      if (!suppressClick && (!el || el.classList.contains('is-center'))) return;
-      e.preventDefault();
-      if (!suppressClick) go(lap(Number(el.dataset.i)));
-    });
-
-    // a sideways trackpad swipe tracks like a drag, then settles on the nearest piece
-    let settle = 0;
-    flow.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      stop();
-      follow(pos + e.deltaX / stepPx());
-      clearTimeout(settle);
-      settle = setTimeout(() => go(Math.round(pos)), 140);
-    }, { passive: false });
-
-    flow.addEventListener('keydown', (e) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      go(target + step);
-      links[now].focus({ preventScroll: true });
-    });
-    $('#gfxPrev').addEventListener('click', () => go(target - 1));
-    $('#gfxNext').addEventListener('click', () => go(target + 1));
-    $('#gfxChips').addEventListener('click', (e) => {
-      const c = e.target.closest('.chip');
-      if (c) go(lap(firstOf[c.dataset.cat]));
-    });
-
-    layout(pos);
-    setCurrent(0);
+    // no motion off screen
+    new IntersectionObserver(([e]) => strip.classList.toggle('is-off', !e.isIntersecting)).observe(strip);
   }
 
   /* ---------- Contact ---------- */
@@ -595,6 +382,67 @@
       btn.classList.toggle('is-copied', ok);
       setTimeout(() => { label.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 2000);
     });
+
+    initForm();
+  }
+
+  /* The form: checked on blur and on send, each error under its own field; sent as JSON to SITE.form.
+     If the send fails, the message is kept and a mail link carries it instead. */
+  function initForm() {
+    const form = $('#cform');
+    const status = $('#cfStatus');
+    const send = $('#cfBtn');
+    const fields = {
+      name: { el: $('#cfName'), err: $('#cfNameErr'), check: (v) => v.trim() ? '' : 'I\'ll need a name. "Hey you" feels cold.' },
+      email: { el: $('#cfEmail'), err: $('#cfEmailErr'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'That email won\'t reach anyone. Try one like name@example.com.' },
+      message: { el: $('#cfMsg'), err: $('#cfMsgErr'), check: (v) => v.trim().length >= 10 ? '' : 'A bit more, please. At least a sentence; I\'m good, not psychic.' }
+    };
+    const validate = (f) => {
+      const msg = f.check(f.el.value);
+      f.err.textContent = msg;
+      f.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) f.el.setAttribute('aria-describedby', f.err.id); else f.el.removeAttribute('aria-describedby');
+      return !msg;
+    };
+    Object.values(fields).forEach((f) => {
+      f.el.addEventListener('blur', () => { if (f.el.value) validate(f); });
+      f.el.addEventListener('input', () => { if (f.el.getAttribute('aria-invalid') === 'true') validate(f); });
+    });
+
+    const mailto = (data) => 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Project enquiry from ' + data.name) + '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ', ' + data.email);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bad = Object.values(fields).filter((f) => !validate(f));
+      if (bad.length) { bad[0].el.focus(); return; }
+      if (form.elements._honey.value) return; // a bot filled the hidden field
+      const data = {
+        name: fields.name.el.value.trim(),
+        email: fields.email.el.value.trim(),
+        message: fields.message.el.value.trim(),
+        updates: form.elements.updates.checked ? 'Yes, email me when new work goes up' : 'No',
+        _subject: 'Portfolio: new message from ' + fields.name.el.value.trim(),
+        _template: 'table'
+      };
+      send.disabled = true;
+      send.textContent = 'Sending';
+      status.className = 'cf-status';
+      status.textContent = '';
+      try {
+        const res = await fetch(SITE.form, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
+        form.reset();
+        status.classList.add('is-ok');
+        status.textContent = 'Sent. I\'ll write back soon, probably with a pun.';
+      } catch (err) {
+        status.classList.add('is-err');
+        status.innerHTML = 'That didn\'t go through, which is awkward for both of us. Your message is still here; <a href="' + esc(mailto(data)) + '">send it by email instead</a>.';
+      } finally {
+        send.disabled = false;
+        send.textContent = 'Send message';
+      }
+    });
   }
 
   /* ---------- Timeline dock ---------- */
@@ -611,6 +459,7 @@
       b.type = 'button';
       b.className = 'dock-clip';
       b.textContent = sec.dataset.scene;
+      b.dataset.short = sec.dataset.short || sec.dataset.scene;
       b.setAttribute('aria-label', 'Go to ' + sec.dataset.scene);
       b.addEventListener('click', () => goTo(sec));
       dockTrack.appendChild(b);
@@ -629,6 +478,7 @@
   }
 
   const navLinks = $$('.topnav a[href^="#"]');
+  const navTargets = navLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   const topbar = $('.topbar');
   function updateDock(y) {
     let i = 0;
@@ -642,9 +492,12 @@
     if (i !== activeScene) {
       activeScene = i;
       dockClips.forEach((c, k) => c.classList.toggle('is-active', k === i));
-      const id = '#' + scenes[i].id;
-      navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
     }
+
+    // the top nav follows its own targets, so Contact lights up even though the dock folds it into Credits
+    let n = -1;
+    navTargets.forEach((t, k) => { if (t && t.getBoundingClientRect().top < window.innerHeight * 0.4) n = k; });
+    navLinks.forEach((a, k) => a.classList.toggle('is-active', k === n));
 
     topbar.classList.toggle('is-top', y < 40);
 
@@ -683,7 +536,14 @@
             .set({}, {}, 1);
         });
 
-        gsap.to('.hero-copy', { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        ScrollTrigger.create({
+          trigger: hero, pin: true, start: 'top top',
+          end: () => '+=' + window.innerHeight * (desktop ? 3 : 2.4),
+          onUpdate: (self) => {
+            setCard(Math.min(CARDS - 1, Math.floor(self.progress * CARDS)));
+            setHeroProgress(self.progress);
+          }
+        });
 
         ScrollTrigger.create({
           trigger: '.interface-pin', pin: true, start: 'top top',
@@ -691,8 +551,15 @@
           onUpdate: (self) => setStage(Math.min(4, Math.floor(self.progress * 5.2)))
         });
         gsap.from('.case', { opacity: 0, y: 40, duration: 1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.cases-grid', start: 'top 80%' } });
+
+        ScrollTrigger.create({
+          trigger: '.art-pin', pin: true, start: 'top top',
+          end: () => '+=' + window.innerHeight * (desktop ? 2.2 : 1.4),
+          onUpdate: (self) => setArt(Math.min(3, Math.floor(self.progress * 4.2)))
+        });
       } else {
         setStage(4);
+        setArt(3);
       }
 
       if (desktop && motion) {
@@ -706,14 +573,6 @@
           scrollTrigger: { trigger: '.edit-pin', pin: true, start: 'top top', end: () => '+=' + travel() * 1.3, scrub: 0.6, invalidateOnRefresh: true }
         });
       }
-
-      if (motion) {
-        gsap.fromTo('.letterbox', { scaleY: 1 }, { scaleY: 0, ease: 'none', scrollTrigger: { trigger: reel, start: 'top 90%', end: 'center 55%', scrub: true } });
-        gsap.fromTo(reel, { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: reel, start: 'top bottom', end: 'center 55%', scrub: true } });
-      } else {
-        gsap.set('.letterbox', { scaleY: 0 });
-      }
-      ScrollTrigger.create({ trigger: reel, start: 'top bottom', end: 'bottom top', onLeave: () => reelVideo.pause(), onLeaveBack: () => reelVideo.pause() });
 
       if (desktop && motion) {
         const roll = $('#creditsRoll');
@@ -741,8 +600,10 @@
   renderCases();
   renderTimeline();
   renderSheet();
-  renderWork();
-  renderGraphics();
+  renderStrip();
+  initArt();
+  setArt(0);
+  $('#editCount').textContent = PORTFOLIO_DATA.reduce((n, c) => n + c.items.length, 0) + ' edits';
   initContact();
   buildDock();
   hydrateIcons();
@@ -750,18 +611,10 @@
   $$('.tl-clip').forEach((el) => el.addEventListener('click', () => setClip(Number(el.dataset.i))));
   setClip(0);
 
-  window.Soundtrack.init();
   initScenes();
 
   runIntro(() => {
     setTimeout(() => window.Soundtrack.showPrompt(), 1400);
     ScrollTrigger.refresh();
-    const cat = categoryFromHash();
-    if (cat) { setFilter(cat); goTo($('#work')); }
-  });
-
-  window.addEventListener('hashchange', () => {
-    const cat = categoryFromHash();
-    if (cat) { setFilter(cat); goTo($('#work')); }
   });
 })();

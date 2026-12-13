@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graphic Design Portfolio - Hardik Ojha</title>
-<meta name="description" content="Graphic design by Hardik Ojha: logo case studies for The Dale and FTN World, social posts, print covers and interface design.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Graphic Design - Hardik Ojha</title>
+<meta name="description" content="Graphic design by Hardik Ojha: logos for The Dale, FTN World and Arvira, posters, social media posts, print covers, packaging and brand work.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0b%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2710%27 rx=%272%27 fill=%27%232a2a2f%27/%3E%3Crect x=%2715%27 y=%275%27 width=%272.5%27 height=%2722%27 fill=%27%23b4ff39%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/folio.css">
 <link rel="stylesheet" href="css/graphics.css">
-<script>try{var t=localStorage.getItem('ho-theme');if(t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="no-dock gf-page">
 
@@ -22,98 +22,49 @@
 <header class="topbar">
   <a class="logo" href="index.html">Hardik Ojha</a>
   <nav class="topnav" aria-label="Primary">
-    <a href="index.html#interface">Work</a>
-    <a href="index.html#edit">Video</a>
+    <a href="ui.html">Work</a>
+    <a href="video.html">Video</a>
     <a href="graphics.html" class="is-active" aria-current="page">Graphics</a>
-    <a href="index.html#darkroom">Photos</a>
+    <a href="photos.html">Photos</a>
     <a href="index.html#credits">About</a>
     <a href="index.html#contact">Contact</a>
   </nav>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode"><span class="ic ic-moon" data-icon="moon"></span><span class="ic ic-sun" data-icon="sun"></span></button>
 </header>
 
 <!--
-  Any <img> inside a .slot opens full size on click. Paths with spaces need %20.
-  Script words (.scr) always sit beside or above a bold word, never on top of it.
+  The full graphic design work, one section per discipline. Any <img> inside a .slot opens full size on click.
+  Paths with spaces need %20. In a .gf-row, each figure's flex-grow is its piece's width / height, so a row
+  shares one height and every piece is shown whole.
+  The home page links here by #logos, #creatives, #posts and #magazine-covers; keep those ids.
 -->
 <main id="main" class="study gf">
 
-  <!-- Cover slide -->
-  <section class="gf-plate gf-hero" aria-labelledby="gf-title">
-    <div class="gf-hero-in wrap">
-      <a class="link-arrow gf-back" href="index.html#graphics"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
-      <div class="gf-hero-mid">
-        <div class="sel">
-          <h1 class="gf-hero-t" id="gf-title">
-            <span class="gf-hero-kick" data-split>Graphic <span class="gf-dim">Design</span></span>
-            <span class="gf-hero-big" data-split style="--d:.12s">Portfolio</span>
-          </h1>
-          <i class="sel-h" data-reveal style="--d:.9s" aria-hidden="true"></i>
-          <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:1.05s" aria-hidden="true"></span>
-        </div>
-        <p class="scr gf-sign" data-reveal style="--d:.6s">by Hardik Ojha</p>
+  <header class="gf-top wrap">
+    <a class="link-arrow gf-back" href="index.html#graphics"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    <div class="gf-top-head">
+      <div>
+        <p class="gf-kick mono"><span>Scene 03</span><span>Graphic design</span></p>
+        <h1 class="gf-title">Designing</h1>
       </div>
-      <div class="gf-hero-foot" data-reveal style="--d:.5s">
-        <p>Logos and identities, social posts, print and interfaces. One discipline per chapter.</p>
-        <a class="btn btn--neon" href="mailto:ojhah10@gmail.com">Start a project</a>
-      </div>
+      <p class="gf-top-sub">Logos and identities, posters, social media posts, print covers, packaging and brand work.</p>
     </div>
-  </section>
+    <nav class="chips gf-toc" aria-label="Sections">
+      <a class="chip" href="#logos">Logos</a>
+      <a class="chip" href="#creatives">Graphics</a>
+      <a class="chip" href="#posts">Social media posts</a>
+      <a class="chip" href="#magazine-covers">Print and packaging</a>
+      <a class="chip" href="#brands">Brand work</a>
+    </nav>
+  </header>
 
-  <!-- Hello -->
-  <section class="gf-sheet" aria-labelledby="hello-t">
-    <div class="wrap gf-hello-in">
-      <div class="gf-hello-copy">
-        <h2 class="gf-hello-t" id="hello-t" data-split>Hello!</h2>
-        <p class="gf-hello-name" data-reveal>I&rsquo;m Hardik Ojha.</p>
-        <p class="gf-hello-body" data-reveal style="--d:.08s">I design the things a brand gets recognised by. I start from something the client already owns, a pine cone on their land or the drafting table their work starts on, and build the mark, the colours and the type from that.</p>
-        <dl class="gf-count" data-reveal style="--d:.14s">
-          <div><dt>Identities written up</dt><dd>2</dd></div>
-          <div><dt>Covers in print</dt><dd>5</dd></div>
-          <div><dt>Sites built</dt><dd>4</dd></div>
-        </dl>
-      </div>
-      <div class="gf-desk" aria-label="A few finished pieces">
-        <div class="plate gf-desk-a" style="--pb:#2f4a3a;--pi:#edf3f8" data-reveal><span class="mk mk--dale" role="img" aria-label="The Dale logo, mist on deodar green"></span></div>
-        <div class="plate gf-desk-b" style="--pb:#eef0f2;--pi:#151b2e;--d:.06s" data-reveal><span class="mk mk--ftn" role="img" aria-label="FTN World logo, ink on tracing grey"></span></div>
-        <div class="slot gf-desk-c" data-reveal style="--d:.12s"><img src="Assets/Graphics/Magazine%20Covers/NIET%20TIMES.jpg" alt="NIET Times magazine cover" width="1131" height="1600" loading="lazy"></div>
-        <div class="slot gf-desk-d" data-reveal style="--d:.18s"><img src="Assets/Graphics/Creatives/Delusion.jpg" alt="Delusion, social creative" width="1080" height="1350" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contents -->
-  <section class="gf-sheet" aria-labelledby="toc-t">
+  <!-- 01 Logos -->
+  <section class="gf-sec" id="logos" aria-labelledby="logos-t">
     <div class="wrap">
-      <h2 class="gf-h" id="toc-t"><span class="scr gf-h-pre" data-reveal style="--d:.3s">Table of</span> <span data-split>Contents</span></h2>
-      <nav class="sel sel--board" aria-label="Chapters">
-        <ol class="toc">
-          <li data-reveal><a href="#logos"><span class="toc-n">01</span><span class="toc-w">Logo <span class="scr">Folio</span></span><span class="toc-d">The Dale, FTN World</span></a></li>
-          <li data-reveal style="--d:.06s"><a href="#social"><span class="toc-n">02</span><span class="toc-w">Social <span class="scr">Posts</span></span><span class="toc-d">Creatives for the feed</span></a></li>
-          <li data-reveal style="--d:.12s"><a href="#print"><span class="toc-n">03</span><span class="toc-w">Print <span class="scr">Covers</span></span><span class="toc-d">Magazine and book covers</span></a></li>
-          <li data-reveal style="--d:.18s"><a href="#uiux"><span class="toc-n">04</span><span class="toc-w">UI <span class="scr">Design</span></span><span class="toc-d">Four client sites</span></a></li>
-        </ol>
-        <i class="sel-h" data-reveal style="--d:.4s" aria-hidden="true"></i>
-      </nav>
-    </div>
-  </section>
-
-  <!-- 01 Logo folio -->
-  <section id="logos" aria-labelledby="logos-t">
-    <div class="gf-plate gf-cut">
-      <div class="wrap gf-cut-in">
-        <p class="gf-cut-n mono" data-reveal>Chapter 01</p>
-        <div class="sel">
-          <h2 class="gf-cut-t" id="logos-t" data-split>Logo Folio</h2>
-          <i class="sel-h" data-reveal style="--d:.5s" aria-hidden="true"></i>
-          <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:.65s" aria-hidden="true"></span>
-        </div>
-        <p class="gf-cut-sub" data-reveal style="--d:.3s">Two marks, each with its whole story. Both started from something the client already had.</p>
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>01</span><span>Identity</span></p>
+        <h2 class="h2" id="logos-t">Logos.</h2>
+        <p class="lede">Each mark with its whole story: where it came from, how it was drawn and the colours it lives in.</p>
       </div>
-    </div>
-
-    <div class="gf-sheet">
-      <div class="wrap">
 
         <!-- Case 01: The Dale -->
         <article class="gf-sub gf-brand" aria-labelledby="dale-t">
@@ -129,7 +80,7 @@
               <li><b>Type:</b> Cormorant Garamond capitals, Hanken Grotesk for text</li>
               <li><b>Colour:</b> deodar green on snow mist, brick red kept for rare lines</li>
             </ul>
-            <a class="link-arrow gf-read" href="the-dale-logo.html">How the mark was drawn <span class="ic" data-icon="arrow-up-right"></span></a>
+            <a class="link-arrow gf-read" href="case-studies/the-dale-logo.html">How the mark was drawn <span class="ic" data-icon="arrow-up-right"></span></a>
           </div>
           <div class="gf-bento gf-bento--dale">
             <div class="plate d-lock" style="--pb:#2f4a3a;--pi:#edf3f8" data-reveal><span class="mk mk--dale" role="img" aria-label="The Dale lockup, emblem over the name, in mist on deodar green"></span></div>
@@ -167,7 +118,7 @@
               <li><b>Colour:</b> Buransh red, after Uttarakhand&rsquo;s state tree</li>
               <li><b>Modes:</b> ink on tracing by day, mist on night</li>
             </ul>
-            <a class="link-arrow gf-read" href="ftn-world.html">Read the full case study <span class="ic" data-icon="arrow-up-right"></span></a>
+            <a class="link-arrow gf-read" href="case-studies/ftn-world.html">Read the full case study <span class="ic" data-icon="arrow-up-right"></span></a>
           </div>
           <div class="gf-bento gf-bento--ftn">
             <div class="plate f-word" style="--pb:#eef0f2;--pi:#151b2e" data-reveal><span class="mk mk--ftnw" role="img" aria-label="FTN World logo in ink on tracing grey"></span></div>
@@ -214,157 +165,187 @@
           </div>
         </div>
 
-        <!-- Case 03: Arvira goes here, built the same way as the two cases above. -->
+        <!-- Case 03: Arvira -->
+        <article class="gf-sub gf-brand" aria-labelledby="arvira-t" id="arvira">
+          <div class="gf-brand-copy" data-reveal>
+            <p class="gf-meta">Logo case 03</p>
+            <h3 class="gf-brand-t" id="arvira-t">Arvira</h3>
+            <p>A hibiscus, drawn as a crest. Three petals open from a single stem, two curls hold the base, and a small bud sits under it all. The colours are the royal blue and cream of Rajasthan.</p>
+            <p class="gf-k">Key points</p>
+            <ul class="gf-list">
+              <li><b>Inspired by:</b> the hibiscus flower</li>
+              <li><b>Colour:</b> royal blue #003C86 and cream #FFF1E9, after Rajasthan&rsquo;s royal colours</li>
+              <li><b>Wordmark:</b> a lowercase serif</li>
+              <li><b>Delivered:</b> emblem, horizontal and vertical lockups, each in blue, cream and black, as SVG</li>
+            </ul>
+            <a class="link-arrow gf-read" href="https://ramaartncraft.com/" target="_blank" rel="noopener noreferrer">See it in use at ramaartncraft.com <span class="ic" data-icon="arrow-up-right"></span></a>
+          </div>
+          <div class="gf-bento gf-bento--arv">
+            <div class="plate a-lock" style="--pb:#003c86;--pi:#fff1e9" data-reveal><span class="mk mk--arvh" role="img" aria-label="Arvira horizontal lockup in cream on royal blue"></span></div>
+            <div class="plate a-vert" style="--pb:#fff1e9;--pi:#003c86;--d:.06s" data-reveal><span class="mk mk--arvv" role="img" aria-label="Arvira vertical lockup in royal blue on cream"></span></div>
+            <div class="plate a-ink" style="--pb:#ffffff;--pi:#020202" data-reveal><span class="mk mk--arve" style="--s:44%" role="img" aria-label="Arvira emblem in black on white"></span></div>
+            <div class="gf-pal a-pal" data-reveal style="--d:.06s" role="img" aria-label="Arvira colours: Royal blue #003C86, Cream #FFF1E9, Ink #020202">
+              <span style="--c:#003c86"><b>Royal blue</b>#003C86</span>
+              <span style="--c:#fff1e9;--t:#003c86"><b>Cream</b>#FFF1E9</span>
+              <span style="--c:#020202"><b>Ink</b>#020202</span>
+            </div>
+            <div class="plate a-sizes" style="--pb:#003c86;--pi:#fff1e9;--d:.12s" data-reveal role="img" aria-label="The Arvira emblem at 96, 56, 32 and 16 pixels">
+              <span class="mk mk--arve" style="--s:96px"></span><span class="mk mk--arve" style="--s:56px"></span><span class="mk mk--arve" style="--s:32px"></span><span class="mk mk--arve" style="--s:16px"></span>
+              <small>96, 56, 32, 16 px</small>
+            </div>
+          </div>
+        </article>
 
+        <!-- Case 04: Rama Art n Craft, a concept -->
+        <article class="gf-sub gf-brand gf-brand--flip" aria-labelledby="rama-t" id="rama">
+          <div class="gf-brand-copy" data-reveal>
+            <p class="gf-meta">Logo case 04 &middot; Concept</p>
+            <h3 class="gf-brand-t" id="rama-t">Rama Art n Craft</h3>
+            <p>A logo concept for an art and craft brand. RAMA is set heavy and round, art n craft sits light beneath it, and the n is set in a solid circle, like a stamp on a parcel.</p>
+            <p class="gf-k">Key points</p>
+            <ul class="gf-list">
+              <li><b>Status:</b> concept</li>
+              <li><b>Type:</b> one geometric sans, heavy over light</li>
+              <li><b>Colour:</b> warm clay with white</li>
+              <li><b>Shown on:</b> a paper shopping bag</li>
+            </ul>
+          </div>
+          <div class="gf-bento gf-bento--rama">
+            <div class="slot r-bag" data-reveal><img src="Assets/Graphics/Logos/rama-bag.webp" alt="Rama Art n Craft logo concept printed on a clay coloured paper bag with a white ribbon handle" width="1800" height="1349" loading="lazy"></div>
+            <div class="slot r-logo" data-reveal style="--d:.06s"><img src="Assets/Graphics/Logos/rama-logo.webp" alt="Rama Art n Craft logo concept: RAMA in heavy capitals over art n craft in light lowercase, white on clay" width="1061" height="900" loading="lazy"></div>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- 02 Graphics -->
+  <section class="gf-sec" id="creatives" aria-labelledby="creatives-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>02</span><span>Posters</span></p>
+        <h2 class="h2" id="creatives-t">Graphics.</h2>
+        <p class="lede">Posters and creatives, made to stop someone mid-scroll.</p>
+      </div>
+      <div class="gf-row gf-row--two">
+        <figure class="gf-fig" style="flex-grow:.8" data-reveal>
+          <div class="slot" style="--ar:1080 / 1350"><img src="Assets/Graphics/Creatives/Delusion.jpg" alt="Delusion, poster" width="1080" height="1350" loading="lazy"></div>
+          <figcaption><b>Delusion</b><span class="mono">Poster</span></figcaption>
+        </figure>
+        <figure class="gf-fig" style="flex-grow:.75;--d:.08s" data-reveal>
+          <div class="slot" style="--ar:1200 / 1600"><img src="Assets/Graphics/Creatives/Hmns.jpg" alt="Hmns, poster" width="1200" height="1600" loading="lazy"></div>
+          <figcaption><b>Hmns</b><span class="mono">Poster</span></figcaption>
+        </figure>
+      </div>
+      <!-- REPLACE: new posters go here, one <figure class="gf-fig"> each, like the two above -->
+      <div class="gf-soon-row">
+        <div class="soon" data-reveal><b>New poster</b><small>Coming soon</small></div>
+        <div class="soon" data-reveal style="--d:.06s"><b>New poster</b><small>Coming soon</small></div>
+        <div class="soon" data-reveal style="--d:.12s"><b>New poster</b><small>Coming soon</small></div>
       </div>
     </div>
   </section>
 
-  <!-- 02 Social -->
-  <section id="social" aria-labelledby="social-t">
-    <div class="gf-plate gf-cut">
-      <div class="wrap gf-cut-in">
-        <p class="gf-cut-n mono" data-reveal>Chapter 02</p>
-        <div class="sel">
-          <h2 class="gf-cut-t" id="social-t" data-split>Social Posts</h2>
-          <i class="sel-h" data-reveal style="--d:.5s" aria-hidden="true"></i>
-          <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:.65s" aria-hidden="true"></span>
-        </div>
-        <p class="gf-cut-sub" data-reveal style="--d:.3s">Made to be read in the second before the thumb moves on.</p>
+  <!-- 03 Social media posts -->
+  <section class="gf-sec" id="posts" aria-labelledby="posts-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>03</span><span>Feed</span></p>
+        <h2 class="h2" id="posts-t">Social media posts.</h2>
+        <p class="lede">Made to be read in the second before the thumb moves on.</p>
+      </div>
+      <!-- LSPS posters go here: one <figure class="post"> each, like the one below. -->
+      <div class="gf-posts">
+        <figure class="post" data-reveal>
+          <figcaption class="post-top"><i></i><span>Sarojini Ma&rsquo;am</span><span class="ic" data-icon="instagram-logo" aria-hidden="true"></span></figcaption>
+          <div class="slot"><img src="Assets/Graphics/Posts/Sarojini%20maam.jpg" alt="Sarojini Ma&rsquo;am, social post" width="1200" height="1600" loading="lazy"></div>
+        </figure>
       </div>
     </div>
-    <div class="gf-sheet" id="posts">
-      <div class="wrap">
-        <div class="gf-posts" id="creatives">
-          <figure class="post" data-reveal>
-            <figcaption class="post-top"><i></i><span>Delusion</span><span class="ic" data-icon="instagram-logo" aria-hidden="true"></span></figcaption>
-            <div class="slot"><img src="Assets/Graphics/Creatives/Delusion.jpg" alt="Delusion, social creative" width="1080" height="1350" loading="lazy"></div>
+  </section>
+
+  <!-- 04 Print covers and packaging -->
+  <section class="gf-sec" id="magazine-covers" aria-labelledby="print-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>04</span><span>Print</span></p>
+        <h2 class="h2" id="print-t">Print covers and packaging.</h2>
+        <p class="lede">Magazine and book covers and product cartons, set up for the press and not just the screen.</p>
+      </div>
+
+      <h3 class="gf-sub-t" data-reveal>Covers</h3>
+      <div class="gf-row gf-row--covers">
+        <figure class="gf-fig" style="flex-grow:.7069" data-reveal>
+          <div class="slot" style="--ar:1131 / 1600"><img src="Assets/Graphics/Magazine%20Covers/Artboard%201.jpg" alt="Magazine front cover" width="1131" height="1600" loading="lazy"></div>
+          <figcaption><b>Sangam, front</b><span class="mono">Magazine</span></figcaption>
+        </figure>
+        <figure class="gf-fig" style="flex-grow:.7069;--d:.05s" data-reveal>
+          <div class="slot" style="--ar:1131 / 1600"><img src="Assets/Graphics/Magazine%20Covers/Artboard%20Back.jpg" alt="Magazine back cover" width="1131" height="1600" loading="lazy"></div>
+          <figcaption><b>Sangam, back</b><span class="mono">Magazine</span></figcaption>
+        </figure>
+        <figure class="gf-fig" style="flex-grow:.7069;--d:.1s" data-reveal>
+          <div class="slot" style="--ar:1131 / 1600"><img src="Assets/Graphics/Magazine%20Covers/NIET%20TIMES.jpg" alt="NIET Times magazine cover" width="1131" height="1600" loading="lazy"></div>
+          <figcaption><b>NIET Times</b><span class="mono">Magazine</span></figcaption>
+        </figure>
+        <figure class="gf-fig" style="flex-grow:.7069;--d:.15s" data-reveal>
+          <div class="slot" style="--ar:1131 / 1600"><img src="Assets/Graphics/Magazine%20Covers/book-cover_03.jpg" alt="Book cover, front" width="1131" height="1600" loading="lazy"></div>
+          <figcaption><b>Book cover, front</b><span class="mono">Book</span></figcaption>
+        </figure>
+        <figure class="gf-fig" style="flex-grow:.7056;--d:.2s" data-reveal>
+          <div class="slot" style="--ar:1129 / 1600"><img src="Assets/Graphics/Magazine%20Covers/book-cover_01.jpg" alt="Book cover, back" width="1129" height="1600" loading="lazy"></div>
+          <figcaption><b>Book cover, back</b><span class="mono">Book</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="gf-pack">
+        <div class="gf-pack-head" data-reveal>
+          <h3 class="gf-sub-t">Packaging <span>Evelyn Dew</span></h3>
+          <p>Cartons and containers for a skin and hair care range: sunscreen, hair serum and hair oil. White panels carry the type, and each product brings its own colour.</p>
+          <a class="link-arrow" href="case-studies/evelyn-dew.html">See the website <span class="ic" data-icon="arrow-right"></span></a>
+        </div>
+        <figure class="gf-fig gf-fig--wide" data-reveal>
+          <div class="slot" style="--ar:2400 / 1186"><img src="Assets/Graphics/Packaging/evelyn-dew-lineup.webp" alt="Evelyn Dew range: sunscreen, hair serum and hair oil, each carton beside its container" width="2400" height="1186" loading="lazy"></div>
+        </figure>
+        <div class="gf-row gf-row--pack">
+          <figure class="gf-fig" style="flex-grow:.8253" data-reveal>
+            <div class="slot" style="--ar:1200 / 1454"><img src="Assets/Graphics/Packaging/evelyn-dew-sunscreen.webp" alt="Evelyn Dew sunscreen, carton and tube" width="1200" height="1454" loading="lazy"></div>
+            <figcaption><b>Sunscreen</b><span class="mono">Carton and tube</span></figcaption>
           </figure>
-          <figure class="post" data-reveal style="--d:.06s">
-            <figcaption class="post-top"><i></i><span>Hmns</span><span class="ic" data-icon="instagram-logo" aria-hidden="true"></span></figcaption>
-            <div class="slot"><img src="Assets/Graphics/Creatives/Hmns.jpg" alt="Hmns, social creative" width="1200" height="1600" loading="lazy"></div>
+          <figure class="gf-fig" style="flex-grow:.7708;--d:.06s" data-reveal>
+            <div class="slot" style="--ar:1187 / 1540"><img src="Assets/Graphics/Packaging/evelyn-dew-serum.webp" alt="Evelyn Dew hair serum, carton and dropper bottle" width="1187" height="1540" loading="lazy"></div>
+            <figcaption><b>Hair serum</b><span class="mono">Carton and dropper bottle</span></figcaption>
           </figure>
-          <figure class="post" data-reveal style="--d:.12s">
-            <figcaption class="post-top"><i></i><span>Sarojini Ma&rsquo;am</span><span class="ic" data-icon="instagram-logo" aria-hidden="true"></span></figcaption>
-            <div class="slot"><img src="Assets/Graphics/Posts/Sarojini%20maam.jpg" alt="Sarojini Ma&rsquo;am, social post" width="1200" height="1600" loading="lazy"></div>
+          <figure class="gf-fig" style="flex-grow:.8169;--d:.12s" data-reveal>
+            <div class="slot" style="--ar:1200 / 1469"><img src="Assets/Graphics/Packaging/evelyn-dew-oil.webp" alt="Evelyn Dew hair oil, carton and bottle" width="1200" height="1469" loading="lazy"></div>
+            <figcaption><b>Hair oil</b><span class="mono">Carton and bottle</span></figcaption>
           </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 Print -->
-  <section id="print" aria-labelledby="print-t">
-    <div class="gf-plate gf-cut">
-      <div class="wrap gf-cut-in">
-        <p class="gf-cut-n mono" data-reveal>Chapter 03</p>
-        <div class="sel">
-          <h2 class="gf-cut-t" id="print-t" data-split>Print Covers</h2>
-          <i class="sel-h" data-reveal style="--d:.5s" aria-hidden="true"></i>
-          <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:.65s" aria-hidden="true"></span>
-        </div>
-        <p class="gf-cut-sub" data-reveal style="--d:.3s">Magazine and book covers, set up for the press and not just the screen.</p>
+  <!-- 05 Brand work: one block per client, each holding that brand's identity, posts and print.
+       REPLACE: swap a .soon slot for an <article> per brand when the work is ready. -->
+  <section class="gf-sec" id="brands" aria-labelledby="brands-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>05</span><span>Brands</span></p>
+        <h2 class="h2" id="brands-t">Brand work.</h2>
+        <p class="lede">Brand by brand: the identity, then everything made with it, from posts to print.</p>
       </div>
-    </div>
-    <div class="gf-sheet" id="magazine-covers">
-      <div class="wrap">
-        <div class="gf-covers gf-swipe">
-          <figure data-reveal>
-            <div class="slot"><img src="Assets/Graphics/Magazine%20Covers/Artboard%201.jpg" alt="Magazine front cover" width="1131" height="1600" loading="lazy"></div>
-            <figcaption>Magazine, front</figcaption>
-          </figure>
-          <figure data-reveal style="--d:.06s">
-            <div class="slot"><img src="Assets/Graphics/Magazine%20Covers/Artboard%20Back.jpg" alt="Magazine back cover" width="1131" height="1600" loading="lazy"></div>
-            <figcaption>Magazine, back</figcaption>
-          </figure>
-          <figure data-reveal style="--d:.12s">
-            <div class="slot"><img src="Assets/Graphics/Magazine%20Covers/NIET%20TIMES.jpg" alt="NIET Times magazine cover" width="1131" height="1600" loading="lazy"></div>
-            <figcaption>NIET Times</figcaption>
-          </figure>
-          <figure data-reveal style="--d:.18s">
-            <div class="slot"><img src="Assets/Graphics/Magazine%20Covers/book-cover_01.jpg" alt="Book cover, first design" width="1129" height="1600" loading="lazy"></div>
-            <figcaption>Book cover</figcaption>
-          </figure>
-          <figure data-reveal style="--d:.24s">
-            <div class="slot"><img src="Assets/Graphics/Magazine%20Covers/book-cover_03.jpg" alt="Book cover, second design" width="1131" height="1600" loading="lazy"></div>
-            <figcaption>Book cover</figcaption>
-          </figure>
-        </div>
+      <div class="gf-soon-row gf-soon-row--wide">
+        <div class="soon" style="--ar:16 / 7" data-reveal><span class="ic" data-icon="books"></span><b>Brand one</b><small>Identity, posts and print, coming soon</small></div>
+        <div class="soon" style="--ar:16 / 7;--d:.06s" data-reveal><span class="ic" data-icon="books"></span><b>Brand two</b><small>Identity, posts and print, coming soon</small></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 UI -->
-  <section id="uiux" aria-labelledby="uiux-t">
-    <div class="gf-plate gf-cut">
-      <div class="wrap gf-cut-in">
-        <p class="gf-cut-n mono" data-reveal>Chapter 04</p>
-        <div class="sel">
-          <h2 class="gf-cut-t" id="uiux-t" data-split>UI Design</h2>
-          <i class="sel-h" data-reveal style="--d:.5s" aria-hidden="true"></i>
-          <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:.65s" aria-hidden="true"></span>
-        </div>
-        <p class="gf-cut-sub" data-reveal style="--d:.3s">Four client sites, designed in Figma and built by hand. Each one has a full case study.</p>
+  <section class="contact gf-contact" aria-labelledby="contact-t">
+    <div class="contact-inner wrap" data-reveal>
+      <h2 class="contact-title" id="contact-t">Let's work together.</h2>
+      <div class="contact-mail">
+        <a class="mail-link" href="mailto:ojhah10@gmail.com">ojhah10@gmail.com</a>
       </div>
-    </div>
-    <div class="gf-sheet">
-      <div class="wrap">
-        <ul class="gf-sites">
-          <li class="gf-site" data-reveal>
-            <div class="gf-site-media">
-              <div class="gf-browser"><div class="gf-browser-bar" aria-hidden="true"><span>aafreenn</span></div><img src="Assets/case-studies/aafreenn/screen-home.jpg" alt="" width="1600" height="1000" loading="lazy"></div>
-              <div class="st-phone-frame gf-site-phone"><img src="Assets/case-studies/aafreenn/phone-home.jpg" alt="" width="780" height="1688" loading="lazy"></div>
-            </div>
-            <h3 class="gf-site-t">Aafreenn</h3>
-            <p>A made-to-order store for handmade Indian suits, cut to your height.</p>
-            <a class="link-arrow gf-site-link" href="aafreenn.html">Read case study <span class="ic" data-icon="arrow-right"></span></a>
-          </li>
-          <li class="gf-site" data-reveal style="--d:.08s">
-            <div class="gf-site-media">
-              <div class="gf-browser"><div class="gf-browser-bar" aria-hidden="true"><span>bakhoor al barkaah</span></div><img src="Assets/case-studies/bakhoor/screen-home.jpg" alt="" width="1440" height="900" loading="lazy"></div>
-              <div class="st-phone-frame gf-site-phone"><img src="Assets/case-studies/bakhoor/phone-home.jpg" alt="" width="780" height="1688" loading="lazy"></div>
-            </div>
-            <h3 class="gf-site-t">Bakhoor Al Barkaah</h3>
-            <p>A calm one-product shop for a hand-blended bakhoor.</p>
-            <a class="link-arrow gf-site-link" href="bakhoor-al-barkaah.html">Read case study <span class="ic" data-icon="arrow-right"></span></a>
-          </li>
-          <li class="gf-site" data-reveal>
-            <div class="gf-site-media">
-              <div class="gf-browser"><div class="gf-browser-bar" aria-hidden="true"><span>the dale</span></div><img src="Assets/case-studies/the-dale/screen-hero.jpg" alt="" width="1440" height="900" loading="lazy"></div>
-              <div class="st-phone-frame gf-site-phone"><img src="Assets/case-studies/the-dale/phone-hero.jpg" alt="" width="780" height="1688" loading="lazy"></div>
-            </div>
-            <h3 class="gf-site-t">The Dale</h3>
-            <p>A one-page site for the farmstay, built on the mark from chapter 01.</p>
-            <a class="link-arrow gf-site-link" href="the-dale.html">Read case study <span class="ic" data-icon="arrow-right"></span></a>
-          </li>
-          <li class="gf-site" data-reveal style="--d:.08s">
-            <div class="gf-site-media">
-              <div class="gf-browser"><div class="gf-browser-bar" aria-hidden="true"><span>ftn world</span></div><img src="Assets/case-studies/ftn-world/screen-hero.jpg" alt="" width="1440" height="900" loading="lazy"></div>
-              <div class="st-phone-frame gf-site-phone"><img src="Assets/case-studies/ftn-world/phone-hero.jpg" alt="" width="780" height="1688" loading="lazy"></div>
-            </div>
-            <h3 class="gf-site-t">FTN World</h3>
-            <p>A practice website for architects, drawn like a drawing set.</p>
-            <a class="link-arrow gf-site-link" href="ftn-world.html">Read case study <span class="ic" data-icon="arrow-right"></span></a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Last slide -->
-  <section class="gf-plate gf-end" id="thanks" aria-labelledby="end-t">
-    <div class="wrap gf-end-in">
-      <p class="scr gf-end-scr" data-reveal style="--d:.5s">Let<span class="gf-ap">&rsquo;</span>s work together</p>
-      <div class="sel">
-        <h2 class="gf-end-t" id="end-t" data-split>Thanks for scrolling!</h2>
-        <i class="sel-h" data-reveal style="--d:.7s" aria-hidden="true"></i>
-        <span class="sel-cur ic" data-icon="cursor-fill" data-reveal style="--d:.85s" aria-hidden="true"></span>
-      </div>
-      <p class="gf-end-sub" data-reveal style="--d:.3s">Have a logo, a launch or a cover that needs designing? Tell me about it.</p>
-      <div class="gf-end-cta" data-reveal style="--d:.4s">
-        <a class="btn btn--neon" href="mailto:ojhah10@gmail.com">Start a project</a>
-        <span class="mono">ojhah10@gmail.com</span>
-      </div>
+      <a class="link-arrow gf-home" href="index.html"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
     </div>
   </section>
 
@@ -389,8 +370,8 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/study.js"></script>
 <script src="js/graphics.js"></script>
-<script src="js/theme.js"></script>
 </body>
 </html>

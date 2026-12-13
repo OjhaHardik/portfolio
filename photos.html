@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Photography - Hardik Ojha</title>
+<meta name="description" content="Photography by Hardik Ojha: photo stories, and single frames of streets, nights, portraits, still life and places.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0b%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2710%27 rx=%272%27 fill=%27%232a2a2f%27/%3E%3Crect x=%2715%27 y=%275%27 width=%272.5%27 height=%2722%27 fill=%27%23b4ff39%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/photos.css">
+</head>
+<body class="no-dock ph-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">Hardik Ojha</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="ui.html">Work</a>
+    <a href="video.html">Video</a>
+    <a href="graphics.html">Graphics</a>
+    <a href="photos.html" class="is-active" aria-current="page">Photos</a>
+    <a href="index.html#credits">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- STORIES then PHOTOS (site-data.js), every frame shown whole. Any frame opens full size;
+     the viewer steps through the set it was opened from (one story, or the frames under the current filter). -->
+<main id="main" class="study gf ph">
+
+  <header class="gf-top wrap">
+    <a class="link-arrow gf-back" href="index.html#darkroom"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    <div class="gf-top-head">
+      <div>
+        <p class="gf-kick mono"><span>Scene 04</span><span>Photography</span></p>
+        <h1 class="gf-title">Darkroom</h1>
+      </div>
+      <p class="gf-top-sub">Photo stories, then single frames. Every picture whole, at its own shape. <span class="mono ph-count" id="phCount"></span></p>
+    </div>
+    <nav class="chips gf-toc" aria-label="Sections">
+      <a class="chip" href="#stories">Stories</a>
+      <a class="chip" href="#frames">Single frames</a>
+    </nav>
+  </header>
+
+  <section class="gf-sec" id="stories" aria-labelledby="stories-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>01</span><span>Stories</span></p>
+        <h2 class="h2" id="stories-t">Photo stories.</h2>
+        <p class="lede">One place, a few frames, in the order I would walk you through it.</p>
+      </div>
+    </div>
+    <div id="phStories"></div>
+  </section>
+
+  <section class="gf-sec" id="frames" aria-labelledby="frames-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>02</span><span>Single frames</span></p>
+        <h2 class="h2" id="frames-t">Single frames.</h2>
+        <p class="lede">One picture each, no story around it.</p>
+      </div>
+      <div class="chips ph-filter" id="phFilter" role="group" aria-label="Show photographs of"></div>
+      <p class="ph-status" id="phStatus" role="status"></p>
+      <div class="ph-grid" id="phGrid"></div>
+    </div>
+  </section>
+
+  <section class="contact gf-contact" aria-labelledby="contact-t">
+    <div class="contact-inner wrap" data-reveal>
+      <h2 class="contact-title" id="contact-t">Let's work together.</h2>
+      <div class="contact-mail">
+        <a class="mail-link" href="index.html#contact">Start a project</a>
+      </div>
+      <a class="link-arrow gf-home" href="index.html"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <span>&copy; <span id="year"></span> Hardik Ojha</span>
+  <a href="#main" class="link-arrow">Back to top <span class="ic" data-icon="arrow-up"></span></a>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <button class="viewer-btn viewer-close" id="vClose" type="button" aria-label="Close"><span class="ic" data-icon="x"></span></button>
+  <button class="viewer-btn viewer-prev" id="vPrev" type="button" aria-label="Previous"><span class="ic" data-icon="caret-left"></span></button>
+  <p class="viewer-count mono" id="vCount" aria-live="polite"></p>
+  <figure class="viewer-fig" id="vFig">
+    <img id="vImg" alt="">
+    <figcaption id="vCap" class="mono"></figcaption>
+  </figure>
+  <button class="viewer-btn viewer-next" id="vNext" type="button" aria-label="Next"><span class="ic" data-icon="caret-right"></span></button>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="site-data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/study.js"></script>
+</body>
+</html>

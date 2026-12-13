@@ -123,11 +123,12 @@
     });
 
     /* ---------- Statement lights up as you read ---------- */
+    /* half the old scroll distance, and every word is lit by the time the paragraph sits in the middle of the screen */
     $$('[data-words]').forEach((el) => {
       const words = splitWords(el, 'lw');
       gsap.fromTo(words, { opacity: 0.16 }, {
         opacity: 1, ease: 'none', stagger: 0.1,
-        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 42%', scrub: 0.4 }
+        scrollTrigger: { trigger: el, start: 'top 70%', end: 'center center', scrub: 0.4 }
       });
     });
 

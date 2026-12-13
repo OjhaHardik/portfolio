@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UI and UX Design - Hardik Ojha</title>
+<meta name="description" content="UI and UX case studies by Hardik Ojha: The Dale, Aafreenn, FTN World, Bakhoor Al Barkaah and Evelyn Dew.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a0a0b%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2710%27 rx=%272%27 fill=%27%232a2a2f%27/%3E%3Crect x=%2715%27 y=%275%27 width=%272.5%27 height=%2722%27 fill=%27%23b4ff39%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body class="no-dock ui-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">Hardik Ojha</a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="ui.html" class="is-active" aria-current="page">Work</a>
+    <a href="video.html">Video</a>
+    <a href="graphics.html">Graphics</a>
+    <a href="photos.html">Photos</a>
+    <a href="index.html#credits">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Every UI case study in UI_PROJECTS (site-data.js), one row each, picture and words side by side. -->
+<main id="main" class="study gf ui">
+
+  <header class="gf-top wrap">
+    <a class="link-arrow gf-back" href="index.html#interface"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    <div class="gf-top-head">
+      <div>
+        <p class="gf-kick mono"><span>Scene 01</span><span>UI and UX</span></p>
+        <h1 class="gf-title">Interface</h1>
+      </div>
+      <p class="gf-top-sub">Apps and websites, from the first wireframe to the last interaction.</p>
+    </div>
+    <nav class="chips gf-toc" id="uiToc" aria-label="Projects"></nav>
+  </header>
+
+  <section class="gf-sec" aria-labelledby="work-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>01</span><span>Case studies</span></p>
+        <h2 class="h2" id="work-t">Client work.</h2>
+        <p class="lede">Each one designed and built end to end, and each with the full story: the brief, the decisions and the screens.</p>
+      </div>
+      <div class="ui-list" id="uiList"></div>
+    </div>
+  </section>
+
+  <section class="gf-sec" aria-labelledby="layers-t">
+    <div class="wrap">
+      <div class="gf-head" data-reveal>
+        <p class="gf-kick mono"><span>02</span><span>Process</span></p>
+        <h2 class="h2" id="layers-t">Built layer by layer.</h2>
+        <p class="lede">Every screen goes through the same five layers, the ones the home page builds in front of you.</p>
+      </div>
+      <ol class="ui-layers">
+        <li data-reveal><span class="mono">01</span><b>Wireframe</b><p>Structure first: what each screen has to do, in grey boxes.</p></li>
+        <li data-reveal style="--d:.06s"><span class="mono">02</span><b>Type</b><p>A type scale that holds from a phone to a wide screen.</p></li>
+        <li data-reveal style="--d:.12s"><span class="mono">03</span><b>Imagery</b><p>Photographs and graphics that carry the brand.</p></li>
+        <li data-reveal style="--d:.18s"><span class="mono">04</span><b>Colour</b><p>A small palette, used with restraint.</p></li>
+        <li data-reveal style="--d:.24s"><span class="mono">05</span><b>Interaction</b><p>States and motion, then the build.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact gf-contact" aria-labelledby="contact-t">
+    <div class="contact-inner wrap" data-reveal>
+      <h2 class="contact-title" id="contact-t">Let's work together.</h2>
+      <div class="contact-mail">
+        <a class="mail-link" href="index.html#contact">Start a project</a>
+      </div>
+      <a class="link-arrow gf-home" href="index.html"><span class="ic" data-icon="caret-left"></span> Back to the film</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <span>&copy; <span id="year"></span> Hardik Ojha</span>
+  <a href="#main" class="link-arrow">Back to top <span class="ic" data-icon="arrow-up"></span></a>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio.js"></script>
+<script src="site-data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/study.js"></script>
+</body>
+</html>

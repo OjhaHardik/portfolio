@@ -124,10 +124,6 @@
 .el figcaption { margin-top: 16px; display: flex; gap: 10px; font-size: 15px; line-height: 1.5; max-width: 72ch; }
 .el figcaption b { color: var(--white); font-weight: 600; flex: none; }
 
-/* ---------- Light theme: plates keep their colours, page chrome follows the portfolio ---------- */
-:root[data-theme="light"] .nm-pick button[aria-pressed="true"] { color: #fff; }
-:root[data-theme="light"] .ed-frame { box-shadow: 0 24px 50px -36px rgb(23 23 26 / .4); }
-:root[data-theme="light"] .ed-frame::after { box-shadow: inset 0 0 0 1px rgb(23 23 26 / .1); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
